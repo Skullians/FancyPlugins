@@ -4,6 +4,7 @@ import de.oliver.fancysitula.api.dialogs.FS_Dialog;
 import de.oliver.fancysitula.api.packets.*;
 import de.oliver.fancysitula.api.utils.FS_EquipmentSlot;
 import de.oliver.fancysitula.api.utils.ServerVersion;
+import de.oliver.fancysitula.versions.v1_21_4.packets.ClientboundEntityPositionSyncPacketImpl;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
@@ -170,9 +171,9 @@ public class PacketFactory {
     }
 
     /**
-     * Creates a new FS_ClientboundTeleportEntityPacket instance based on the server version
+     * Creates a new FS_ClientboundEntityPositionSyncPacket instance based on the server version
      *
-     * @param entityId ID of the entity to teleport
+     * @param entityId ID of the entity to update
      * @param x        X coordinate
      * @param y        Y coordinate
      * @param z        Z coordinate
@@ -180,7 +181,7 @@ public class PacketFactory {
      * @param pitch    Pitch in degrees (0 - 360)
      * @param onGround Whether the entity is on the ground
      */
-    public FS_ClientboundTeleportEntityPacket createTeleportEntityPacket(
+    public FS_ClientboundEntityPositionSyncPacket createEntityPositionSyncPacket(
             int entityId,
             double x,
             double y,
@@ -191,25 +192,25 @@ public class PacketFactory {
     ) {
         switch (ServerVersion.getCurrentVersion()) {
             case v26_2 -> {
-                return new de.oliver.fancysitula.versions.v26_2.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v26_2.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v26_1_1 -> {
-                return new de.oliver.fancysitula.versions.v26_1.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v26_1.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v1_21_11 -> {
-                return new de.oliver.fancysitula.versions.v1_21_11.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v1_21_11.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v1_21_9, v1_21_10 -> {
-                return new de.oliver.fancysitula.versions.v1_21_9.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v1_21_9.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v1_21_6, v1_21_7, v1_21_8 -> {
-                return new de.oliver.fancysitula.versions.v1_21_6.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v1_21_6.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v1_21_5 -> {
-                return new de.oliver.fancysitula.versions.v1_21_5.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new de.oliver.fancysitula.versions.v1_21_5.packets.ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             case v1_21_4 -> {
-                return new de.oliver.fancysitula.versions.v1_21_4.packets.ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+                return new ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
             }
             default ->
                     throw new IllegalArgumentException("Unsupported server version: " + ServerVersion.getCurrentVersion());

@@ -1,6 +1,6 @@
 package de.oliver.fancysitula.versions.v1_21_4.packets;
 
-import de.oliver.fancysitula.versions.v1_21_5.packets.ClientboundTeleportEntityPacketImpl;
+import de.oliver.fancysitula.versions.v1_21_5.packets.ClientboundEntityPositionSyncPacketImpl;
 import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +16,7 @@ class ClientboundTeleportEntityPacketImplTest {
         float pitch = 45.0f;
         boolean onGround = true;
 
-        ClientboundTeleportEntityPacketImpl packet = new ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+        ClientboundEntityPositionSyncPacketImpl packet = new ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
         ClientboundTeleportEntityPacket createdPacket = (ClientboundTeleportEntityPacket) packet.createPacket();
 
         assert createdPacket != null;

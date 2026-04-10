@@ -1,6 +1,6 @@
 package de.oliver.fancysitula.api.packets;
 
-public abstract class FS_ClientboundTeleportEntityPacket extends FS_ClientboundPacket {
+public abstract class FS_ClientboundEntityPositionSyncPacket extends FS_ClientboundPacket {
 
     protected int entityId;
     protected double x;
@@ -10,7 +10,7 @@ public abstract class FS_ClientboundTeleportEntityPacket extends FS_ClientboundP
     protected float pitch;
     protected boolean onGround;
 
-    public FS_ClientboundTeleportEntityPacket(int entityId, double x, double y, double z, float yaw, float pitch, boolean onGround) {
+    public FS_ClientboundEntityPositionSyncPacket(int entityId, double x, double y, double z, float yaw, float pitch, boolean onGround) {
         this.entityId = entityId;
         this.x = x;
         this.y = y;

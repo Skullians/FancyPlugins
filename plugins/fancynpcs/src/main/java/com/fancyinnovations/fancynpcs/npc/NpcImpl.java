@@ -304,7 +304,7 @@ public class NpcImpl extends Npc {
         FS_RealPlayer fsPlayer = new FS_RealPlayer(player);
         Location loc = data.getLocation();
 
-        FancySitula.PACKET_FACTORY.createTeleportEntityPacket(
+        FancySitula.PACKET_FACTORY.createEntityPositionSyncPacket(
                 fsEntity.getId(),
                 loc.getX(),
                 loc.getY(),
@@ -595,7 +595,7 @@ public class NpcImpl extends Npc {
         FS_RealPlayer fsPlayer = new FS_RealPlayer(player);
         Location loc = data.getLocation();
 
-        FancySitula.PACKET_FACTORY.createTeleportEntityPacket(
+        FancySitula.PACKET_FACTORY.createEntityPositionSyncPacket(
                 fsEntity.getId(),
                 loc.getX(),
                 loc.getY(),
@@ -1020,7 +1020,7 @@ public class NpcImpl extends Npc {
 
         Location loc = data.getLocation();
         if (loc != null) {
-            FancySitula.PACKET_FACTORY.createTeleportEntityPacket(
+            FancySitula.PACKET_FACTORY.createEntityPositionSyncPacket(
                     displayNameTextDisplay.getId(),
                     loc.getX(),
                     loc.getY() + yOffset,

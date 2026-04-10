@@ -14,8 +14,6 @@ import de.oliver.fancysitula.factories.FancySitula;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.joml.AxisAngle4f;
-import org.joml.Quaternionf;
 
 public final class HologramImpl extends Hologram {
 
@@ -113,7 +111,7 @@ public final class HologramImpl extends Hologram {
 
         FS_RealPlayer fsPlayer = new FS_RealPlayer(player);
 
-        FancySitula.PACKET_FACTORY.createTeleportEntityPacket(
+        FancySitula.PACKET_FACTORY.createEntityPositionSyncPacket(
                         fsDisplay.getId(),
                         data.getLocation().x(),
                         data.getLocation().y(),

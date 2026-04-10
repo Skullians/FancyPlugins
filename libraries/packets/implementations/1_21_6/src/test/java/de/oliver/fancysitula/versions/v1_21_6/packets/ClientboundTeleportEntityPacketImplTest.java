@@ -15,7 +15,7 @@ class ClientboundTeleportEntityPacketImplTest {
         float pitch = 45.0f;
         boolean onGround = true;
 
-        ClientboundTeleportEntityPacketImpl packet = new ClientboundTeleportEntityPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
+        ClientboundEntityPositionSyncPacketImpl packet = new ClientboundEntityPositionSyncPacketImpl(entityId, x, y, z, yaw, pitch, onGround);
         ClientboundTeleportEntityPacket createdPacket = (ClientboundTeleportEntityPacket) packet.createPacket();
 
         assert createdPacket != null;

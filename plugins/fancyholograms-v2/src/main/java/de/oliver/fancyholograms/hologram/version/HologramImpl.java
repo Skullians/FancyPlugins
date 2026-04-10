@@ -192,7 +192,7 @@ public final class HologramImpl extends Hologram {
 
         FS_RealPlayer fsPlayer = new FS_RealPlayer(player);
 
-        FancySitula.PACKET_FACTORY.createTeleportEntityPacket(
+        FancySitula.PACKET_FACTORY.createEntityPositionSyncPacket(
                         fsDisplay.getId(),
                         data.getLocation().x(),
                         data.getLocation().y(),
